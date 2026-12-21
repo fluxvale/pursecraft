@@ -2,22 +2,40 @@
 
 ## FluxVale workflow
 
-Follow the [application profile (workflow v0.1.0)](https://github.com/fluxvale/.github/blob/ac8e12aa43597ed5050a518007720b51883d3eef/docs/workflow.md). Keep project-specific
-checks and review requirements in force.
+Follow the [application profile (workflow v0.2.0)](https://github.com/fluxvale/.github/blob/5ad4660b13f25fd2126b0311014275a8e6bbecdd/docs/workflow.md), pinned
+by full commit SHA — never by tag or branch. Keep project-specific
+checks and review requirements in force. Deviations from the profile's
+Required and Recommended practices are recorded here; there are none yet.
 
 - Start with an issue and a unique sibling worktree from fresh `origin/main`.
-  Leave other worktrees alone and stage intended paths explicitly.
+  Leave other worktrees alone and stage intended paths explicitly. Record
+  investigation results in the [issue journal](docs/journal/INDEX.md) as
+  you go, and current subsystem invariants in the [knowledge
+  notes](docs/knowledge/README.md).
 - Run `mise install` and `mise x just@1.59.0 -- just check` from the root. Use
   `mise x just@1.59.0 -- just` to list commands. Report failed or unavailable checks.
   Keep the runner pin here because changing mise.toml can trigger image publication.
 - Open a focused draft PR with a Conventional Commit title. Use `Closes #N`
-  for completed work or `Refs #N` for partial work. Include evidence and
-  update relevant decisions, knowledge and release notes.
-- Get independent review of substantive changes. Resolve blockers and
-  threads, track deferred findings and verify CI on the latest revision.
-  Maintainers approve changes to agent instructions, CI and trust boundaries.
-- Squash merge through a PR when authorized. Verify the merge on main
-  before cleaning up your worktree and branch.
+  for completed work or `Refs #N` for partial work. Include evidence —
+  before and after evidence for visual or behavioral changes — and update
+  relevant [ADRs](docs/decisions/README.md), knowledge notes and [release
+  notes](CHANGELOG.md). The advisory `pr-check` workflow
+  (`.github/workflows/pr-check.yml`) validates the title and issue
+  reference; it is not a required check.
+- Get independent review of substantive changes following the reviewer
+  procedure in [.agents/skills/pr-review/SKILL.md](.agents/skills/pr-review/SKILL.md).
+  Resolve blockers and threads, track deferred findings and verify CI on the
+  latest revision. Maintainers approve changes to agent instructions, CI
+  and trust boundaries.
+- Self-merge only when the maintainer explicitly permits it for the task,
+  and never for changes to protected paths — `.github/workflows/`,
+  `scripts/ci/`, `.agents/skills/`, `AGENTS.md`, `mise.toml`, `codecov.yml`,
+  `deny.toml`, `clippy.toml`, `Dockerfile`, `.dockerignore` — which always
+  need maintainer approval of the current change.
+- Squash merge through a PR when authorized. Verify CI for the merge
+  commit and report failures. Remove only the task's clean worktree and
+  merged branch, sync `main` when safe, and update the issue with the
+  outcome.
 
 Install the pinned Rust tools first. Check synchronization and data compatibility when changing shared protocol types.
 
