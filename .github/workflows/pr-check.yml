@@ -1,0 +1,41 @@
+name: pr-check
+# Advisory adoption of the shared pr-check (fluxvale/.github v0.2.0,
+# the workflow example in tools/pr-check/README.md) — part of adopting
+# the shared workflow v0.2.0, tracked in #43.
+# ADVISORY BY DESIGN: branch protection requires only "Wait for CI", so
+# this check must stay non-required. Do NOT add this job to ci.yml's
+# wait-for-ci needs list and do NOT make it required — promotion is a
+# separate maintainer decision. No continue-on-error here: a red
+# advisory result must stay visible. Rollback: delete this file.
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: PR metadata (advisory)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # Trust properties: the script comes from an immutable ref of the
+      # shared-standards repository pinned by full commit SHA, the token is
+      # read-only, and nothing from this pull request is ever checked out
+      # or executed — only the event JSON is read.
+      - name: Trusted script at an immutable ref (never PR code)
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          repository: fluxvale/.github
+          ref: 5ad4660b13f25fd2126b0311014275a8e6bbecdd # v0.2.0
+          path: .standards
+          persist-credentials: false
+          sparse-checkout: |
+            tools/pr-check
+      - name: Validate PR title and body
+        run: python3 .standards/tools/pr-check/pr_check.py "$GITHUB_EVENT_PATH"
