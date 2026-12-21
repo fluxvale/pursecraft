@@ -1,5 +1,26 @@
 # AGENTS.md
 
+## FluxVale workflow
+
+Follow the [application profile](https://github.com/fluxvale/.github/blob/5724bb093bc4bf8816b74e98d28f25e6892cd69f/docs/workflow.md). Keep project-specific
+checks and review requirements in force.
+
+- Start with an issue and a unique sibling worktree from fresh `origin/main`.
+  Leave other worktrees alone and stage intended paths explicitly.
+- Run `mise install` and `mise x just@1.59.0 -- just check` from the root. Use
+  `mise x just@1.59.0 -- just` to list commands. Report failed or unavailable checks.
+  Keep the runner pin here because changing mise.toml can trigger image publication.
+- Open a focused draft PR with a Conventional Commit title. Use `Closes #N`
+  for completed work or `Refs #N` for partial work. Include evidence and
+  update relevant decisions, knowledge and release notes.
+- Get independent review of substantive changes. Resolve blockers and
+  threads, track deferred findings and verify CI on the latest revision.
+  Maintainers approve changes to agent instructions, CI and trust boundaries.
+- Squash merge through a PR when authorized. Verify the merge on main
+  before cleaning up your worktree and branch.
+
+Install the pinned Rust tools first. Check synchronization and data compatibility when changing shared protocol types.
+
 Instructions for AI coding agents working in this repository.
 
 Pursecraft is an offline-first, source-available budgeting app (YNAB-style) with a
@@ -89,7 +110,7 @@ this is what lets multiple agents work in parallel on the same repo.
 - **One worktree per task.** Branch off `main` and create the worktree in one
   step, named `pursecraft-<issue_number>-<part-of-the-issue-name-in-kebab-case>`
   — e.g. issue #12 "Design the data model" becomes
-  `git worktree add ../pursecraft-12-data-model -b <branch>`. One branch, one
+  `git worktree add ../pursecraft-12-data-model -b <branch> origin/main`. One branch, one
   worktree, one issue.
 - **Keep the primary checkout clean.** It stays on `main` as the reference
   point; no direct edits there.
