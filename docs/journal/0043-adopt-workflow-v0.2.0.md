@@ -3,7 +3,7 @@
 ## Links
 
 - Issue: [#43](https://github.com/fluxvale/pursecraft/issues/43)
-- Pull request: linked once the adoption PR opens.
+- Pull request: [#44](https://github.com/fluxvale/pursecraft/pull/44)
 
 ## Problem
 

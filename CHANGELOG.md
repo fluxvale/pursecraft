@@ -8,4 +8,4 @@ Follow Keep a Changelog.
 
 ### Added
 
-- Adopted the shared FluxVale workflow v0.2.0: issue journal, subsystem knowledge notes, reviewer procedure, self-merge policy, post-merge verification steps and an advisory pr-check workflow ([#43](https://github.com/fluxvale/pursecraft/issues/43))
+- Adopted the shared FluxVale workflow v0.2.0: issue journal, subsystem knowledge notes, reviewer procedure, self-merge policy, post-merge verification steps and an advisory pr-check workflow ([#44](https://github.com/fluxvale/pursecraft/pull/44), [#43](https://github.com/fluxvale/pursecraft/issues/43))
