@@ -2,7 +2,7 @@
 
 ## FluxVale workflow
 
-Follow the [application profile](https://github.com/fluxvale/.github/blob/5724bb093bc4bf8816b74e98d28f25e6892cd69f/docs/workflow.md). Keep project-specific
+Follow the [application profile (workflow v0.1.0)](https://github.com/fluxvale/.github/blob/ac8e12aa43597ed5050a518007720b51883d3eef/docs/workflow.md). Keep project-specific
 checks and review requirements in force.
 
 - Start with an issue and a unique sibling worktree from fresh `origin/main`.
