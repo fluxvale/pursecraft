@@ -1,4 +1,4 @@
-<!-- Use Closes #N for completed issues or Refs #N for partial work. -->
+<!-- Use Closes #N for completed issues, Refs #N for partial work or Part of #N for a slice of an umbrella issue. -->
 
 ## What changed and why
 

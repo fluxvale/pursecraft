@@ -2,7 +2,7 @@
 
 ## FluxVale workflow
 
-Follow the [application profile (workflow v0.2.0)](https://github.com/fluxvale/.github/blob/5ad4660b13f25fd2126b0311014275a8e6bbecdd/docs/workflow.md), pinned
+Follow the [application profile (workflow v0.3.0)](https://github.com/fluxvale/.github/blob/f3a87eac78e80aa01432ca887bdff4e389f891f0/docs/workflow.md), pinned
 by full commit SHA — never by tag or branch. Keep project-specific
 checks and review requirements in force. Deviations from the profile's
 Required and Recommended practices are recorded here; there are none yet.
@@ -16,12 +16,16 @@ Required and Recommended practices are recorded here; there are none yet.
   `mise x just@1.59.0 -- just` to list commands. Report failed or unavailable checks.
   Keep the runner pin here because changing mise.toml can trigger image publication.
 - Open a focused draft PR with a Conventional Commit title. Use `Closes #N`
-  for completed work or `Refs #N` for partial work. Include evidence —
-  before and after evidence for visual or behavioral changes — and update
-  relevant [ADRs](docs/decisions/README.md), knowledge notes and [release
-  notes](CHANGELOG.md). The advisory `pr-check` workflow
-  (`.github/workflows/pr-check.yml`) validates the title and issue
-  reference; it is not a required check.
+  for completed work, `Refs #N` for partial work or `Part of #N` for a
+  slice of an umbrella issue. Include evidence — before and after
+  evidence for visual or behavioral changes — and update relevant
+  [ADRs](docs/decisions/README.md), knowledge notes and [release
+  notes](CHANGELOG.md). pr-check validates the title and issue reference;
+  it is required and merge-blocking via the organization ruleset, which
+  dispatches the [shared pr-check
+  workflow](https://github.com/fluxvale/.github/blob/f3a87eac78e80aa01432ca887bdff4e389f891f0/.github/workflows/pr-check.yml)
+  in fluxvale/.github at the pinned SHA — this repository keeps no copy,
+  and repo-specific PR metadata rules beyond the shared ones stay here.
 - Get independent review of substantive changes following the reviewer
   procedure in [.agents/skills/pr-review/SKILL.md](.agents/skills/pr-review/SKILL.md).
   Resolve blockers and threads, track deferred findings and verify CI on the
