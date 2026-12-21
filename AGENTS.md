@@ -132,5 +132,5 @@ thinly.
 - **Adapters only where supported.** Wire adapters only for tools with
   project-level hook support (e.g. `.claude/settings.json`,
   `.opencode/plugin/`). Tools without it (e.g. Codex CLI) rely on the scripts
-  being documented and runnable (e.g. `make check`) — Rules 1 and 4 already
-  point agents at them.
+  being documented and runnable (e.g. `mise x just@1.59.0 -- just check`) —
+  Rules 1 and 4 already point agents at them.
